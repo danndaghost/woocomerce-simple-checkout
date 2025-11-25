@@ -1,0 +1,116 @@
+/**
+ * Simple Checkout Chile - Admin Styles
+ */
+
+.scc-admin-tabs {
+    margin: 20px 0;
+}
+
+.scc-info-box {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+.scc-info-box h2 {
+    margin-top: 0;
+    color: #1d2327;
+    font-size: 18px;
+}
+
+.scc-info-box ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.scc-info-box ul li {
+    padding: 5px 0;
+    color: #2c3338;
+}
+
+.scc-remove-comuna {
+    color: #b32d2e;
+}
+
+.scc-remove-comuna:hover {
+    color: #dc3232;
+}
+
+/* Order Custom Fields in Admin */
+.scc-order-custom-fields {
+    background: #f8f9fa;
+    padding: 15px;
+    margin-top: 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.scc-order-custom-fields h3 {
+    margin-top: 15px;
+    margin-bottom: 10px;
+    color: #1d2327;
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 8px;
+}
+
+.scc-order-custom-fields h3:first-child {
+    margin-top: 0;
+}
+
+.scc-order-custom-fields p {
+    margin: 8px 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.scc-order-custom-fields p strong {
+    color: #2c3338;
+    font-weight: 600;
+}
+
+/* Comunas Table */
+.wp-list-table.scc-comunas-table input[type="number"] {
+    width: 100%;
+    max-width: 150px;
+}
+
+/* Settings Form */
+.form-table th {
+    font-weight: 600;
+}
+
+.form-table input[type="number"] {
+    padding: 8px 12px;
+}
+
+.form-table .description {
+    color: #646970;
+    font-style: italic;
+}
+}
+
+/* Pulse animation for save button */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(214, 54, 56, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(214, 54, 56, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(214, 54, 56, 0);
+    }
+}
+
+/* Admin notices */
+.notice.notice-warning {
+    border-left-color: #dba617;
+}
+
+.notice.notice-warning p {
+    font-weight: 500;
+}

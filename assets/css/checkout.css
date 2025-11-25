@@ -1,0 +1,295 @@
+/**
+ * Simple Checkout Chile - Frontend Styles
+ */
+
+/* Customer Type Selector */
+.scc-customer-type-wrapper {
+    background: #f8f9fa;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+}
+
+.scc-customer-type-field {
+    margin: 0 !important;
+}
+
+.scc-customer-type-field label {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 15px;
+    display: block;
+    color: #333;
+}
+
+.scc-customer-type-field ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 15px;
+}
+
+.scc-customer-type-field ul li {
+    flex: 1;
+}
+
+.scc-customer-type-field ul li label {
+    display: block;
+    padding: 15px 20px;
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.scc-customer-type-field ul li label:hover {
+    border-color: #0073aa;
+    background: #f0f8ff;
+}
+
+.scc-customer-type-field ul li input[type="radio"]:checked + label {
+    background: #0073aa;
+    color: white;
+    border-color: #0073aa;
+}
+
+.scc-customer-type-field ul li input[type="radio"] {
+    display: none;
+}
+
+/* Empresa Fields */
+.scc-empresa-fields {
+    background: #fff9e6;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border-left: 4px solid #ffc107;
+    overflow: hidden; /* Clear floats */
+}
+
+.scc-empresa-fields::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.scc-empresa-fields h3 {
+    margin-top: 0;
+    color: #333;
+    font-size: 18px;
+}
+
+/* Shipping Option */
+.scc-shipping-option-wrapper {
+    background: #e8f5e9;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 8px;
+    border-left: 4px solid #4caf50;
+}
+
+.scc-shipping-method-field {
+    margin: 0 !important;
+}
+
+.scc-shipping-method-field > label {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 15px;
+    display: block;
+    color: #333;
+}
+
+.scc-shipping-method-field ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 15px;
+}
+
+.scc-shipping-method-field ul li {
+    flex: 1;
+}
+
+.scc-shipping-method-field ul li label {
+    display: block;
+    padding: 15px 20px;
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.scc-shipping-method-field ul li label:hover {
+    border-color: #4caf50;
+    background: #f1f8f4;
+}
+
+.scc-shipping-method-field ul li input[type="radio"]:checked + label {
+    background: #4caf50;
+    color: white;
+    border-color: #4caf50;
+}
+
+.scc-shipping-method-field ul li input[type="radio"] {
+    display: none;
+}
+
+.scc-needs-shipping-field label {
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.scc-needs-shipping-field input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+/* Shipping Fields */
+.scc-shipping-fields {
+    background: #e3f2fd;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border-left: 4px solid #2196f3;
+}
+
+.scc-shipping-fields h3 {
+    margin-top: 0 !important;
+    margin-bottom: 15px !important;
+    color: #000 !important;
+    margin-top: 0 !important;
+    margin-bottom: 15px !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    font-family: var(--global-body-font-family) !important;
+}
+
+/* Shipping Info */
+.scc-shipping-info {
+    background: #fff;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 6px;
+    border: 2px solid #4caf50;
+}
+
+.scc-free-shipping-notice {
+    color: #2e7d32;
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.scc-free-shipping-notice .dashicons {
+    color: #4caf50;
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+}
+
+.scc-shipping-notice {
+    color: #f57c00;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* Form Fields */
+.woocommerce-checkout .form-row {
+    margin-bottom: 15px;
+}
+
+.woocommerce-checkout .form-row label {
+    font-weight: 600;
+    color: #333;
+}
+
+.woocommerce-checkout .form-row input[type="text"],
+.woocommerce-checkout .form-row input[type="email"],
+.woocommerce-checkout .form-row input[type="tel"],
+.woocommerce-checkout .form-row select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.woocommerce-checkout .form-row input:focus,
+.woocommerce-checkout .form-row select:focus {
+    border-color: #0073aa;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 115, 170, 0.1);
+}
+
+/* Required Fields */
+.woocommerce-checkout .form-row.validate-required label abbr {
+    color: #e53935;
+    text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .scc-customer-type-field ul,
+    .scc-shipping-method-field ul {
+        flex-direction: column;
+    }
+    
+    .scc-empresa-fields,
+    .scc-shipping-fields,
+    .scc-shipping-option-wrapper {
+        padding: 15px;
+    }
+}
+
+/* Order Review */
+.scc-order-custom-fields {
+    background: #f8f9fa;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 6px;
+}
+
+.scc-order-custom-fields h3 {
+    margin-top: 15px;
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 16px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 8px;
+}
+
+.scc-order-custom-fields h3:first-child {
+    margin-top: 0;
+}
+
+.scc-order-custom-fields p {
+    margin: 8px 0;
+    line-height: 1.6;
+}
+
+.scc-order-custom-fields p strong {
+    color: #555;
+    min-width: 150px;
+    display: inline-block;
+}
+
+/* Ocultar la fila de envío en el resumen del pedido (FRONT) */
+.woocommerce-checkout-review-order-table tr.shipping {
+    display: none;
+}
