@@ -30,6 +30,12 @@ class SCC_Order_Handler {
         
         // Update session on checkout field change
         add_action('woocommerce_checkout_update_order_review', [$this, 'update_session_data']);
+        
+        // Hide default billing address in emails (we show custom fields instead)
+        add_filter('woocommerce_order_formatted_billing_address', [$this, 'hide_billing_address_in_email'], 10, 2);
+        
+        // Hide default shipping address in emails (we show custom shipping info instead)
+        add_filter('woocommerce_order_formatted_shipping_address', [$this, 'hide_shipping_address_in_email'], 10, 2);
     }
     
     /**
@@ -237,5 +243,23 @@ class SCC_Order_Handler {
         if (isset($data['scc_comuna_entrega'])) {
             WC()->session->set('scc_comuna_entrega', sanitize_text_field($data['scc_comuna_entrega']));
         }
+    }
+    
+    /**
+     * Hide default billing address in emails (return empty array)
+     */
+    public function hide_billing_address_in_email($address, $order) {
+        // Return empty array to hide the default billing address block
+        // We show our custom formatted address in add_custom_fields_to_emails()
+        return [];
+    }
+    
+    /**
+     * Hide default shipping address in emails (return empty array)
+     */
+    public function hide_shipping_address_in_email($address, $order) {
+        // Return empty array to hide the default shipping address block
+        // We show our custom formatted shipping info in add_custom_fields_to_emails()
+        return [];
     }
 }

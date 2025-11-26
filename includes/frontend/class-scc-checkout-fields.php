@@ -26,6 +26,9 @@ class SCC_Checkout_Fields {
         add_action('woocommerce_before_checkout_billing_form', [$this, 'add_customer_type_selector']);
         add_action('woocommerce_after_checkout_billing_form', [$this, 'add_shipping_option_fields']);
         
+        // Map custom fields to billing BEFORE WooCommerce validation
+        add_filter('woocommerce_checkout_posted_data', [$this, 'map_custom_to_billing_fields'], 10, 1);
+        
         // Validate fields
         add_action('woocommerce_checkout_process', [$this, 'validate_custom_fields']);
         
@@ -34,6 +37,12 @@ class SCC_Checkout_Fields {
         
         // Override customer address data to prevent using saved address
         add_filter('woocommerce_checkout_get_value', [$this, 'override_checkout_values'], 10, 2);
+        
+        // Disable address validation since we handle it with custom fields
+        add_filter('woocommerce_checkout_fields', [$this, 'make_address_fields_not_required'], 9999);
+        
+        // Provide default values for country
+        add_filter('woocommerce_checkout_get_value', [$this, 'set_default_country'], 20, 2);
     }
     
     /**
@@ -285,6 +294,62 @@ class SCC_Checkout_Fields {
     }
     
     /**
+     * Map custom fields to billing fields BEFORE WooCommerce validation
+     */
+    public function map_custom_to_billing_fields($data) {
+        $customer_type = isset($data['scc_customer_type']) ? sanitize_text_field($data['scc_customer_type']) : 'persona';
+        
+        if ($customer_type === 'empresa') {
+            // Map empresa fields to billing - FORCE values even if empty in $data
+            $data['billing_first_name'] = !empty($data['scc_razon_social']) 
+                ? sanitize_text_field($data['scc_razon_social']) 
+                : 'Empresa';
+            
+            $data['billing_last_name'] = 'Empresa'; // Required by WooCommerce
+            
+            $data['billing_company'] = !empty($data['scc_razon_social']) 
+                ? sanitize_text_field($data['scc_razon_social']) 
+                : '';
+            
+            $data['billing_email'] = !empty($data['scc_correo_empresa']) 
+                ? sanitize_email($data['scc_correo_empresa']) 
+                : '';
+            
+            $data['billing_phone'] = !empty($data['scc_telefono_empresa']) 
+                ? sanitize_text_field($data['scc_telefono_empresa']) 
+                : '';
+        }
+        // For persona, billing fields are already in $data from WooCommerce default fields
+        
+        // Always set country to Chile
+        $data['billing_country'] = 'CL';
+        $data['billing_state'] = 'CL';
+        
+        // Handle address based on shipping method
+        $shipping_method = isset($data['scc_shipping_method']) ? sanitize_text_field($data['scc_shipping_method']) : 'store';
+        
+        if ($shipping_method === 'store') {
+            // Set dummy values for address fields (not used but prevents validation errors)
+            $data['billing_address_1'] = 'Retiro en Tienda';
+            $data['billing_city'] = 'Santiago';
+            $data['billing_postcode'] = '0000000';
+        } else {
+            // Despacho a domicilio - use shipping address
+            $data['billing_address_1'] = !empty($data['scc_direccion_entrega']) 
+                ? sanitize_text_field($data['scc_direccion_entrega']) 
+                : '';
+            
+            $data['billing_city'] = !empty($data['scc_comuna_entrega']) 
+                ? sanitize_text_field($data['scc_comuna_entrega']) 
+                : '';
+            
+            $data['billing_postcode'] = '0000000'; // Dummy postcode
+        }
+        
+        return $data;
+    }
+    
+    /**
      * Save custom fields
      */
     public function save_custom_fields($order_id) {
@@ -418,6 +483,49 @@ class SCC_Checkout_Fields {
         
         if (in_array($input, $fields_to_clear)) {
             return ''; // Return empty instead of saved value
+        }
+        
+        return $value;
+    }
+    
+    /**
+     * Make address fields not required to prevent WooCommerce validation errors
+     */
+    public function make_address_fields_not_required($fields) {
+        // Make all billing fields optional since we handle validation ourselves
+        // This is necessary because fields are hidden with JavaScript based on customer type
+        $optional_fields = [
+            'billing_first_name',
+            'billing_last_name',
+            'billing_email',
+            'billing_phone',
+            'billing_address_1',
+            'billing_address_2',
+            'billing_city',
+            'billing_state',
+            'billing_postcode',
+            'billing_country'
+        ];
+        
+        foreach ($optional_fields as $field) {
+            if (isset($fields['billing'][$field])) {
+                $fields['billing'][$field]['required'] = false;
+            }
+        }
+        
+        return $fields;
+    }
+    
+    /**
+     * Set default country to Chile for all checkouts
+     */
+    public function set_default_country($value, $input) {
+        if ($input === 'billing_country' && empty($value)) {
+            return 'CL';
+        }
+        
+        if ($input === 'billing_state' && empty($value)) {
+            return 'CL';
         }
         
         return $value;

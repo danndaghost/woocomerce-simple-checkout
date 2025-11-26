@@ -25,6 +25,9 @@ class SCC_Shipping_Methods {
         add_action('woocommerce_checkout_update_order_review', [$this, 'update_shipping_session']);
         add_filter('woocommerce_shipping_chosen_method', [$this, 'set_default_shipping_method'], 10, 2);
         add_action('woocommerce_after_calculate_totals', [$this, 'ensure_shipping_method']);
+        
+        // Force correct shipping method on review order
+        add_action('woocommerce_review_order_before_shipping', [$this, 'force_correct_shipping_method']);
     }
     
     /**
@@ -38,20 +41,26 @@ class SCC_Shipping_Methods {
             $method = sanitize_text_field($data['scc_shipping_method']);
             WC()->session->set('scc_shipping_method', $method);
             WC()->session->set('scc_needs_shipping', $method === 'home' ? 'yes' : 'no');
+            
+            // Force update chosen shipping method
+            $chosen_method = $method === 'home' ? 'scc_home_delivery' : 'local_pickup';
+            WC()->session->set('chosen_shipping_methods', [$chosen_method]);
         } else {
             // Default to store pickup if not set
             WC()->session->set('scc_shipping_method', 'store');
             WC()->session->set('scc_needs_shipping', 'no');
+            WC()->session->set('chosen_shipping_methods', ['local_pickup']);
         }
         
         // Update comuna
         if (isset($data['scc_comuna_entrega']) && !empty($data['scc_comuna_entrega'])) {
             $comuna = sanitize_text_field($data['scc_comuna_entrega']);
             WC()->session->set('scc_comuna_entrega', $comuna);
-            
-            // Force recalculate shipping to update the label
-            WC()->cart->calculate_shipping();
         }
+        
+        // Force recalculate shipping and totals
+        WC()->cart->calculate_shipping();
+        WC()->cart->calculate_totals();
     }
     
     /**
@@ -120,9 +129,17 @@ class SCC_Shipping_Methods {
                 
                 // Check if qualifies for free shipping
                 if (SCC_Helpers::qualifies_for_free_shipping($cart_total)) {
-                    $cart->add_fee(__('Costos de envío', 'simple-checkout-chile') . ' (' . __('Gratis', 'simple-checkout-chile') . ')', 0);
+                    // Show free shipping message
+                    $cart->add_fee(
+                        __('Costos de envío a', 'simple-checkout-chile') . ' ' . $comuna . ' ' . __('(¡Gratis!)', 'simple-checkout-chile'), 
+                        0
+                    );
                 } else {
-                    $cart->add_fee(__('Costos de envío', 'simple-checkout-chile'), $shipping_cost);
+                    // Show shipping cost
+                    $cart->add_fee(
+                        __('Costos de envío a', 'simple-checkout-chile') . ' ' . $comuna, 
+                        $shipping_cost
+                    );
                 }
             }
         }
@@ -165,12 +182,20 @@ class SCC_Shipping_Methods {
      * Set default shipping method based on user selection
      */
     public function set_default_shipping_method($default, $available_methods) {
-        $shipping_method = WC()->session->get("scc_shipping_method");
+        $shipping_method = WC()->session->get('scc_shipping_method');
         
-        if ($shipping_method === "home" && isset($available_methods["scc_home_delivery"])) {
-            return "scc_home_delivery";
-        } elseif (($shipping_method === "store" || empty($shipping_method)) && isset($available_methods["local_pickup"])) {
-            return "local_pickup";
+        // If home delivery is selected
+        if ($shipping_method === 'home') {
+            if (isset($available_methods['scc_home_delivery'])) {
+                return 'scc_home_delivery';
+            }
+        }
+        
+        // If store pickup is selected or no method set
+        if ($shipping_method === 'store' || empty($shipping_method)) {
+            if (isset($available_methods['local_pickup'])) {
+                return 'local_pickup';
+            }
         }
         
         // If the preferred method is not available, return the first available
@@ -195,6 +220,33 @@ class SCC_Shipping_Methods {
                 }
             }
             WC()->session->set('chosen_shipping_methods', $chosen_methods);
+        }
+    }
+    
+    /**
+     * Force the correct shipping method before displaying review order
+     */
+    public function force_correct_shipping_method() {
+        $shipping_method = WC()->session->get('scc_shipping_method');
+        $packages = WC()->shipping()->get_packages();
+        
+        if (!empty($packages)) {
+            $chosen_methods = [];
+            
+            foreach ($packages as $i => $package) {
+                if ($shipping_method === 'home' && isset($package['rates']['scc_home_delivery'])) {
+                    $chosen_methods[$i] = 'scc_home_delivery';
+                } elseif (($shipping_method === 'store' || empty($shipping_method)) && isset($package['rates']['local_pickup'])) {
+                    $chosen_methods[$i] = 'local_pickup';
+                } elseif (!empty($package['rates'])) {
+                    // Fallback to first available
+                    $chosen_methods[$i] = key($package['rates']);
+                }
+            }
+            
+            if (!empty($chosen_methods)) {
+                WC()->session->set('chosen_shipping_methods', $chosen_methods);
+            }
         }
     }
 }

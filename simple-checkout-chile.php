@@ -3,7 +3,7 @@
  * Plugin Name: Simple Checkout Dulcepola
  * Plugin URI:  mailto:daniel.araneda.h@gmail.com
  * Description: Checkout simplificado para Chile con retiro local, despacho por comuna y soporte para personas y empresas.
- * Version:     1.2.9
+ * Version:     1.3.5
  * Author:      Daniel Araneda Hernández
  * Author URI:  mailto:daniel.araneda.h@gmail.com
  * Text Domain: simple-checkout-chile
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('SCC_PLUGIN_VERSION')) {
-    define('SCC_PLUGIN_VERSION', '1.2.9');
+    define('SCC_PLUGIN_VERSION', '1.3.5');
 }
 
 if (!defined('SCC_PLUGIN_DIR')) {

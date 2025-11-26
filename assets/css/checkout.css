@@ -293,3 +293,32 @@
 .woocommerce-checkout-review-order-table tr.shipping {
     display: none;
 }
+
+/* Placeholders con color más claro para mejor distinción */
+.woocommerce-checkout input::placeholder,
+.woocommerce-checkout textarea::placeholder,
+.woocommerce-checkout select::placeholder {
+    color: #A3A3A3 !important;
+    opacity: 1 !important;
+}
+
+.woocommerce-checkout input::-webkit-input-placeholder,
+.woocommerce-checkout textarea::-webkit-input-placeholder,
+.woocommerce-checkout select::-webkit-input-placeholder {
+    color: #A3A3A3 !important;
+    opacity: 1 !important;
+}
+
+.woocommerce-checkout input::-moz-placeholder,
+.woocommerce-checkout textarea::-moz-placeholder,
+.woocommerce-checkout select::-moz-placeholder {
+    color: #A3A3A3 !important;
+    opacity: 1 !important;
+}
+
+.woocommerce-checkout input:-ms-input-placeholder,
+.woocommerce-checkout textarea:-ms-input-placeholder,
+.woocommerce-checkout select:-ms-input-placeholder {
+    color: #A3A3A3 !important;
+    opacity: 1 !important;
+}
